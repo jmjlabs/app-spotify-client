@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-spotify-client | @jmjlabs OAuth PKCE &amp; Audio Transport Deck</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-spotify-client</h1>
+      </div>
+
+      <div class="auth-bar">
+        <input id="client-id-input" type="text" placeholder="Spotify Client ID (optional PKCE)" />
+        <button type="button" id="pkce-connect-btn" class="btn-outline">Connect Spotify PKCE</button>
+        <span id="mode-pill" class="mode-pill">Deck: Built-In WebAudio Synth</span>
+      </div>
+    </header>
+
+    <div class="deck-grid">
+      <aside class="sidebar">
+        <input id="search-input" type="search" placeholder="Search tracks, artists, albums..." aria-label="Search Catalog" />
+        <div class="section-label">PLAYLISTS</div>
+        <div id="playlists-nav" class="nav-list"></div>
+
+        <div class="section-label" style="margin-top:0.85rem">UP NEXT IN QUEUE</div>
+        <div id="queue-list" class="queue-list"></div>
+      </aside>
+
+      <main class="main-stage">
+        <section class="card">
+          <div class="section-label" id="playlist-headline">PLAYLIST</div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>Album</th>
+                <th>BPM</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="tracks-tbody"></tbody>
+          </table>
+        </section>
+
+        <section class="card lyrics-card">
+          <div class="section-label">TIME-SYNCED LRC LYRICS &amp; PKCE INSPECTOR</div>
+          <div id="lyrics-box" class="lyrics-box"></div>
+          <div id="pkce-debug" class="pkce-debug" style="display:none"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="transport-bar">
+      <div class="now-playing">
+        <strong id="np-title">No Track Selected</strong>
+        <span id="np-artist" class="muted">--</span>
+      </div>
+
+      <div class="transport-center">
+        <div class="transport-btns">
+          <button type="button" id="shuffle-btn" class="btn-outline">Shuffle: Off</button>
+          <button type="button" id="prev-btn" class="btn-outline">|&triangleleft;</button>
+          <button type="button" id="play-btn" class="btn-primary">Play (Space)</button>
+          <button type="button" id="next-btn" class="btn-outline">&triangleright;|</button>
+          <button type="button" id="repeat-btn" class="btn-outline">Repeat: Off</button>
+        </div>
+        <div class="scrub-row">
+          <span id="time-curr">0:00</span>
+          <input id="scrub-range" type="range" min="0" max="1000" value="0" aria-label="Seek Position" />
+          <span id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <div class="vol-wrap">
+        <span>VOL</span>
+        <input id="vol-range" type="range" min="0" max="100" value="80" aria-label="Volume" />
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

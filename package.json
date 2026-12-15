@@ -1,0 +1,17 @@
+{
+  "name": "@jmjlabs/app-spotify-client",
+  "version": "1.0.0",
+  "description": "Spotify Web API OAuth 2.0 PKCE client & audio deck engine featuring RFC 7636 S256 challenge generation, deterministic shuffle/repeat queue state machine, binary-searched LRC synced lyrics, and Web Audio stem synthesis.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
